@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "jwr42E8zbeOrVRnZO0f1f/xdodoSvE8Etrz4ZhG9dYU=",
+  "Source": "myService2",
+  "BasePath": "_content/myService2",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

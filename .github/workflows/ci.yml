@@ -1,0 +1,52 @@
+name: .NET CI
+
+# Запускать при пуше в main/master и при создании/обновлении pull request
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    # Если у вас есть интеграционные тесты, использующие PostgreSQL, можно поднять БД в контейнере
+    services:
+      postgres:
+        image: postgres:latest
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: Qwerty
+          POSTGRES_DB: tbd1
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      # 1. Скачать код из репозитория
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # 2. Установить .NET SDK (версия 8.0)
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      # 3. Восстановить зависимости (NuGet)
+      - name: Restore dependencies
+        run: dotnet restore
+
+      # 4. Собрать проект
+      - name: Build
+        run: dotnet build --no-restore
+
+      # 5. Запустить тесты (если они есть)
+      # Если тестов нет, эту секцию можно удалить или закомментировать
+      - name: Run tests
+        run: dotnet test --no-build --verbosity normal

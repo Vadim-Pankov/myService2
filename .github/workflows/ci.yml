@@ -50,3 +50,9 @@ jobs:
       # Если тестов нет, эту секцию можно удалить или закомментировать
       - name: Run tests
         run: dotnet test --no-build --verbosity normal
+        
+        - name: Upload build artifacts
+  	uses: actions/upload-artifact@v4
+  	with:
+    	  name: myService2-build
+    	  path: bin/Debug/net8.0/
